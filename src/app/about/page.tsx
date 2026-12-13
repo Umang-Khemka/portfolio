@@ -52,7 +52,7 @@ const lines = [
         &nbsp;&nbsp;<span className={styles.tokKey}>education</span>
         <span className={styles.tokPunc}>:</span>{" "}
         <span className={styles.tokStr}>
-          &quot;B.Tech Computational Engineering&quot;
+          &quot;B.Tech Computer Engineering&quot;
         </span>
         <span className={styles.tokPunc}>,</span>
       </>

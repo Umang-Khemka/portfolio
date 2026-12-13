@@ -81,7 +81,7 @@ export default function HomePage() {
   const ghCardRef = useRef<HTMLDivElement>(null);
   const revealRef = useRef<HTMLElement | null>(null);
   const [formStatus, setFormStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", website: "" });
 
   const [contribDays, setContribDays] = useState<ContribDay[] | null>(null);
   const [contribFailed, setContribFailed] = useState(false);
@@ -236,11 +236,6 @@ export default function HomePage() {
         }
         const lit = total / (SCALE * SCALE) > 110;
         const c = document.createElement("i");
-        c.style.width = "8px";
-        c.style.height = "8px";
-        c.style.borderRadius = "2px";
-        c.style.display = "block";
-        c.style.flexShrink = "0";
 
         const day = recentDays?.[dayIndex];
         const level = day ? getRealLevel(day.contributionCount) : 0;
@@ -316,7 +311,7 @@ export default function HomePage() {
       if (!res.ok) throw new Error("Failed");
 
       setFormStatus("done");
-      setFormData({ name: "", email: "", message: "" });
+      setFormData({ name: "", email: "", message: "", website: "" });
     } catch {
       setFormStatus("error");
     }
@@ -594,6 +589,15 @@ export default function HomePage() {
               type="email"
               placeholder="Email Address"
               value={formData.email}
+              onChange={handleFormChange}
+            />
+            <input
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ position: "absolute", left: "-9999px" }}
+              value={formData.website}
               onChange={handleFormChange}
             />
             <textarea

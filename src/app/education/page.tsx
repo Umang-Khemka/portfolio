@@ -48,7 +48,7 @@ export default function EducationPage() {
               backend engineering, databases, distributed systems and
               modern web technologies. Building full-stack applications
               while strengthening problem-solving skills through competitive
-              programming and practical software projects. CGPA: 8
+              programming and practical software projects. CGPA: 8.2
             </p>
           </div>
         </article>

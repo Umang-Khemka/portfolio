@@ -140,3 +140,8 @@
     margin-top: 20px;
   }
 }
+
+.form input:focus-visible,
+.form textarea:focus-visible {
+  border-bottom-color: #fff;
+}

@@ -9,9 +9,9 @@ export async function GET() {
     // Today
     const to = now.toISOString();
 
-    // Exactly 7 months before today
+    // 336 days back, matching the 56 × 6 grid on the home page (GitHub caps the range at 1 year)
     const fromDate = new Date(now);
-    fromDate.setMonth(fromDate.getMonth() - 7);
+    fromDate.setDate(fromDate.getDate() - 336);
 
     const from = fromDate.toISOString();
 

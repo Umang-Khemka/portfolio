@@ -6,7 +6,7 @@ import { ArrowUpRight } from "lucide-react";
 
 export default function ContactPage() {
   const [status, setStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
-  const [form, setForm] = useState({ name: "", email: "", message: "" });
+  const [form, setForm] = useState({ name: "", email: "", message: "", website: "" });
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
@@ -26,7 +26,7 @@ export default function ContactPage() {
       if (!res.ok) throw new Error("Failed");
 
       setStatus("done");
-      setForm({ name: "", email: "", message: "" });
+      setForm({ name: "", email: "", message: "", website: "" });
     } catch {
       setStatus("error");
     }
@@ -59,6 +59,15 @@ export default function ContactPage() {
               type="email"
               placeholder="Email Address"
               value={form.email}
+              onChange={handleChange}
+            />
+            <input
+              name="website"
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              style={{ position: "absolute", left: "-9999px" }}
+              value={form.website}
               onChange={handleChange}
             />
             <textarea
