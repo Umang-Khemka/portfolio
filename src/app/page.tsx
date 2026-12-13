@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./home.module.css";
-import {ArrowUpRight} from "lucide-react";
+import ProjectList from "@/components/ProjectList";
+import ContactForm from "@/components/ContactForm";
  
 const ROLES = [
   "Backend Engineer",
@@ -79,9 +80,6 @@ export default function HomePage() {
   const [roleFade, setRoleFade] = useState(true);
   const contributionsRef = useRef<HTMLDivElement>(null);
   const ghCardRef = useRef<HTMLDivElement>(null);
-  const revealRef = useRef<HTMLElement | null>(null);
-  const [formStatus, setFormStatus] = useState<"idle" | "loading" | "done" | "error">("idle");
-  const [formData, setFormData] = useState({ name: "", email: "", message: "", website: "" });
 
   const [contribDays, setContribDays] = useState<ContribDay[] | null>(null);
   const [contribFailed, setContribFailed] = useState(false);
@@ -100,30 +98,6 @@ export default function HomePage() {
       }, 180);
     }, 2600);
     return () => clearInterval(id);
-  }, []);
-
-  /* Scroll reveal */
-  useEffect(() => {
-    const elements = document.querySelectorAll(".scroll-reveal");
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.12,
-        rootMargin: "0px 0px -70px 0px",
-      }
-    );
-
-    elements.forEach((element) => observer.observe(element));
-
-    return () => observer.disconnect();
   }, []);
 
   /* Inject hero keyframes once */
@@ -204,11 +178,7 @@ export default function HomePage() {
     const pixels = bctx.getImageData(0, 0, buf.width, buf.height).data;
 
     // Prepare real-data lookup if we have it
-    const cellCount = COLS * ROWS;
     const recentDays = contribDays ? getLast336Days(contribDays) : null;
-    const maxCount = recentDays
-      ? Math.max(...recentDays.map((d) => d.contributionCount), 1)
-      : 1;
 
     const colors = [
       "#1a0a0b", // 0 contributions
@@ -293,30 +263,6 @@ export default function HomePage() {
     };
   }, [contribDays, contribFailed]);
 
-  const handleFormChange = (
-    e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
-  ) => {
-    setFormData({ ...formData, [e.target.name]: e.target.value });
-  };
-
-  const handleFormSubmit = async () => {
-    setFormStatus("loading");
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (!res.ok) throw new Error("Failed");
-
-      setFormStatus("done");
-      setFormData({ name: "", email: "", message: "", website: "" });
-    } catch {
-      setFormStatus("error");
-    }
-  };
-
   return (
     <main>
       {/* ── Hero ─────────────────────────────────────────── */}
@@ -327,7 +273,7 @@ export default function HomePage() {
           </span>
           <Image
             className={`${styles.heroPortrait} ${styles.heroPortraitIntro}`}
-            src="/avatar.png"
+            src="/avatar.webp"
             alt="Portrait of Umang Khemka"
             width={260}
             height={340}
@@ -354,7 +300,7 @@ export default function HomePage() {
             <div ref={ghCardRef} className={styles.ghCard}>
               <div ref={contributionsRef} className={styles.contributions} />
               <div className={styles.months}>
-                {contributionMonths.map((month, index) => (
+                {contributionMonths.map((month) => (
                   <span key={`${month.label}-${month.index}`}>{month.label}</span>
                 ))}
               </div>
@@ -380,187 +326,7 @@ export default function HomePage() {
 
       {/* ── Projects preview ─────────────────────────────── */}
       <section className={`section ${styles.projectsSection}`} id="projects">
-        <div className="projects-intro scroll-reveal reveal-up">
-          <p className="eyebrow">Featured work</p>
-          <h2 className="heading">Selected Projects</h2>
-          <p className="eyebrow">Explore more open source work and experiments on GitHub.</p>
-          <a className="intro-link" href="https://github.com/Umang-Khemka" target="_blank" rel="noopener noreferrer">
-            GitHub <ArrowUpRight size={18} />
-          </a>
-        </div>
-
-        <article className="project">
-          {/* Image → */}
-          <div className="project-visual scroll-reveal reveal-left slow">
-            <div className="project-image-box">
-              <Image
-                className="project-img"
-                src="/hopcare.png"
-                alt="HopCare preview"
-                width={600}
-                height={390}
-              />
-            </div>
-          </div>
-
-          {/* ← Text */}
-          <div className="project-info scroll-reveal reveal-right">
-            <p className="project-kicker">
-              <b>01</b> Healthcare Platform
-            </p>
-
-            <h3>HopCare</h3>
-
-            <p>Full-Stack Healthcare Management Platform</p>
-
-            <p className="project-desc">
-              A full-stack healthcare platform enabling seamless appointment
-              booking, prescription handling, and doctor–patient interaction
-              through secure, role-based dashboards.
-            </p>
-
-            <blockquote className="project-note">
-              JWT-secured role-based access, conflict-free appointment
-              scheduling, and digital prescriptions — all built on a
-              single-source-of-truth backend.
-            </blockquote>
-
-            <div className="tags">
-              <span>React.js</span>
-              <span>Node.js</span>
-              <span>Express.js</span>
-              <span>MongoDB</span>
-              <span>JWT</span>
-              <span>Zustand</span>
-              <span>Tailwind CSS</span>
-            </div>
-
-            <div className="project-links">
-              <a href="https://github.com/Umang-Khemka/Hopcare-Reactjs" target="_blank" rel="noopener noreferrer">
-                Source code <ArrowUpRight size={18} />
-              </a>
-              <a href="https://hopcare-reactjs.onrender.com" target="_blank" rel="noopener noreferrer">
-                View project <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
-        </article>
-
-        {/* ── Project 02 ─────────────────────────────────── */}
-        <article className="project">
-          {/* Text → */}
-          <div className="project-info scroll-reveal reveal-left">
-            <p className="project-kicker">
-              <b>02</b> Video Conferencing
-            </p>
-
-            <h3>Meetly</h3>
-
-            <p>Real-Time Video Conferencing Platform</p>
-
-            <p className="project-desc">
-              A full-stack video conferencing platform that lets users start, join,
-              and manage meetings seamlessly — with guest access, meeting history,
-              and real-time video, audio, chat, and screen sharing.
-            </p>
-
-            <blockquote className="project-note">
-              WebRTC powers live video and screen sharing, while Socket.IO keeps
-              chat and participant state in sync across every client.
-            </blockquote>
-
-            <div className="tags">
-              <span>React.js</span>
-              <span>Node.js</span>
-              <span>Express.js</span>
-              <span>Socket.IO</span>
-              <span>WebRTC</span>
-              <span>JWT</span>
-              <span>Zustand</span>
-              <span>Bootstrap</span>
-            </div>
-
-            <div className="project-links">
-              <a href="https://github.com/Umang-Khemka/Meetly" target="_blank" rel="noopener noreferrer">
-                Source code <ArrowUpRight size={18} />
-              </a>
-              <a href="https://meetly-3.onrender.com" target="_blank" rel="noopener noreferrer">
-                View project <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
-
-          {/* ← Image */}
-          <div className="project-visual scroll-reveal reveal-right slow">
-            <div className="project-image-box">
-              <Image
-                className="project-img"
-                src="/meetly.png"
-                alt="Meetly preview"
-                width={600}
-                height={390}
-              />
-            </div>
-          </div>
-        </article>
-
-        {/* ── Project 03 ─────────────────────────────────── */}
-        <article className="project">
-          {/* Image → */}
-          <div className="project-visual scroll-reveal reveal-left slow">
-            <div className="project-image-box">
-              <Image
-                className="project-img"
-                src="/stayora.png"
-                alt="Stayora preview"
-                width={600}
-                height={390}
-              />
-            </div>
-          </div>
-
-          {/* ← Text */}
-          <div className="project-info scroll-reveal reveal-right">
-            <p className="project-kicker">
-              <b>03</b> Vacation Rentals
-            </p>
-
-            <h3>Stayora</h3>
-
-            <p>Vacation Rental & Booking Platform</p>
-
-            <p className="project-desc">
-              A full-stack vacation rental platform where hosts list properties
-              and users browse, book, and manage accommodations by location,
-              category, and price through a responsive interface.
-            </p>
-
-            <blockquote className="project-note">
-              Wishlist, reviews, and Cloudinary-backed image management make
-              listings easy to discover, save, and book.
-            </blockquote>
-
-            <div className="tags">
-              <span>React.js</span>
-              <span>Node.js</span>
-              <span>Express.js</span>
-              <span>MongoDB</span>
-              <span>JWT</span>
-              <span>Zustand</span>
-              <span>Tailwind CSS</span>
-              <span>Cloudinary</span>
-            </div>
-
-            <div className="project-links">
-              <a href="https://github.com/Umang-Khemka/stayora" target="_blank" rel="noopener noreferrer">
-                Source code <ArrowUpRight size={18} />
-              </a>
-              <a href="https://stayora-luge.onrender.com" target="_blank" rel="noopener noreferrer">
-                View project <ArrowUpRight size={18} />
-              </a>
-            </div>
-          </div>
-        </article>
+        <ProjectList />
       </section>
 
       {/* ── Contact ──────────────────────────────────────── */}
@@ -569,59 +335,7 @@ export default function HomePage() {
         <h2 className={`${styles.contactTitle} scroll-reveal reveal-up`}>
           Let&apos;s build something<br />Extraordinary.
         </h2>
-        <div className={styles.contactBox}>
-          <div className={`${styles.quoteImage} scroll-reveal reveal-left slow`} />
-          <div className={`${styles.form} scroll-reveal reveal-right`}>
-            <p>
-              Whether it&apos;s an internship, collaboration, or just saying hello,
-              I&apos;d love to hear from you.
-            </p>
-            <input
-              aria-label="Your name"
-              name="name"
-              placeholder="Your Name"
-              value={formData.name}
-              onChange={handleFormChange}
-            />
-            <input
-              aria-label="Your email address"
-              name="email"
-              type="email"
-              placeholder="Email Address"
-              value={formData.email}
-              onChange={handleFormChange}
-            />
-            <input
-              name="website"
-              tabIndex={-1}
-              autoComplete="off"
-              aria-hidden="true"
-              style={{ position: "absolute", left: "-9999px" }}
-              value={formData.website}
-              onChange={handleFormChange}
-            />
-            <textarea
-              aria-label="Your message"
-              name="message"
-              placeholder="Tell me about your project..."
-              value={formData.message}
-              onChange={handleFormChange}
-            />
-            <button
-              type="button"
-              onClick={handleFormSubmit}
-              disabled={formStatus === "loading"}
-            >
-              {formStatus === "done"
-                ? "Message sent — thank you"
-                : formStatus === "loading"
-                  ? "Sending…"
-                  : formStatus === "error"
-                    ? "Failed — try again"
-                    : <span style={{ display: "inline-flex", alignItems: "center", gap: "6px" }}>Send Message <ArrowUpRight size={15} /></span>}
-            </button>
-          </div>
-        </div>
+        <ContactForm styles={styles} reveal />
       </section>
 
       {/* ── Quote ────────────────────────────────────────── */}

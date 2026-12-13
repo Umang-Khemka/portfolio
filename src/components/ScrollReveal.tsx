@@ -1,55 +1,29 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
-type ScrollRevealProps = {
-  children: React.ReactNode;
-  className?: string;
-  once?: boolean;
-};
-
-export default function ScrollReveal({
-  children,
-  className = "",
-  once = true,
-}: ScrollRevealProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
+// Adds "is-visible" to every .scroll-reveal element as it scrolls into view.
+// Re-runs on route change so each page's elements get observed.
+export default function ScrollReveal() {
+  const pathname = usePathname();
 
   useEffect(() => {
-    const element = ref.current;
-
-    if (!element) return;
-
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setVisible(true);
-
-          if (once) {
-            observer.unobserve(element);
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
           }
-        } else if (!once) {
-          setVisible(false);
-        }
+        });
       },
-      {
-        threshold: 0.15,
-        rootMargin: "0px 0px -80px 0px",
-      }
+      { threshold: 0.12, rootMargin: "0px 0px -70px 0px" }
     );
 
-    observer.observe(element);
-
+    document.querySelectorAll(".scroll-reveal").forEach((el) => observer.observe(el));
     return () => observer.disconnect();
-  }, [once]);
+  }, [pathname]);
 
-  return (
-    <div
-      ref={ref}
-      className={`${className} ${visible ? "is-visible" : ""}`}
-    >
-      {children}
-    </div>
-  );
+  return null;
 }
