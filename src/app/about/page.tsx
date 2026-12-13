@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import styles from "./about.module.css";
 
 
@@ -37,7 +36,7 @@ const lines = [
         &nbsp;&nbsp;<span className={styles.tokKey}>role</span>
         <span className={styles.tokPunc}>:</span>{" "}
         <span className={styles.tokStr}>
-          &quot;Software Developer&quot;
+          &quot;Full Stack Developer&quot;
         </span>
         <span className={styles.tokPunc}>,</span>
       </>
@@ -80,7 +79,7 @@ const lines = [
         &nbsp;&nbsp;<span className={styles.tokKey}>experience</span>
         <span className={styles.tokPunc}>:</span>{" "}
         <span className={styles.tokStr}>
-          &quot;Software Developer Intern @ ZipNom&quot;
+          &quot;Full Stack Quant Developer Intern @ InvestEQ&quot;
         </span>
         <span className={styles.tokPunc}>,</span>
       </>

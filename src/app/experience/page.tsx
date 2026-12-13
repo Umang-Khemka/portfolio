@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import styles from "./experience.module.css";
 
@@ -6,17 +5,29 @@ import styles from "./experience.module.css";
 
 const experiences = [
   {
+    logo: "/investeq-logo.png",
+    company: "InvestEQ · Unite Technologies",
+    role: "Full Stack Quant Developer Intern",
+    dates: "Oct 2026 – Present",
+    points: [
+      "Core developer in a 3-person team building InvestEQ (investeq.co.in), a trade advisory web app and mobile app live on the App Store and Google Play with 50+ users and 10 paying subscribers.",
+      "Work across a Spring Boot (JHipster) and PostgreSQL backend, a React + TypeScript frontend and a Capacitor mobile app.",
+      "Built the trading core: multi-leg options group trades, trigger-based live P&L, automatic closing at stop-loss or target, and order placement through the Dhan API. Redis snapshots keep prices available after market hours and on holidays.",
+      "Built payments and onboarding: Razorpay (including native UPI checkout on Android), Cashfree webhooks, coupons and GST billing, and Digio KYC with DigiLocker.",
+      "Built admin and marketing tools: WhatsApp campaigns via Omniflow with checkout offer links, marketing performance reports, and digitally signed (DSC) trade reports.",
+      "Hardened security across payments, webhooks, OTP and admin endpoints, and set up GitHub Actions CI/CD with automatic production deploys.",
+    ],
+  },
+  {
     logo: "/zipNom-logo.png",
     company: "Zipnom",
     role: "Software Developer Intern",
     dates: "Feb 2026 – Apr 2026",
     points: [
-      "Worked on Verizol AI, a subscription-based platform providing company-wise LLP data including email and phone information across regions.",
-      "Built admin-side APIs for user management, subscriptions, dashboards, sales & analytics, and request tracking, along with company data management and review APIs for users.",
-      "Integrated APIs across admin and user panels and implemented access control to manage user permissions and data visibility.",
-      "Contributed to the frontend by building UI for key dashboard pages.",
-      "Contributed to Medny AI, an appointment booking platform for patients and doctors by resolving bugs, improving system stability, and addressing image loading and performance issues.",
-      "Implemented media compression for images and videos using AWS MediaConvert, integrated Zoho CRM for automated marketing emails, and enhanced doctor dashboard security with cross-login authentication.",
+      "Built admin APIs for Verizol AI, a subscription platform for company LLP data: user management, subscriptions, dashboards, sales analytics and request tracking, plus company data and review APIs for users.",
+      "Integrated APIs across the admin and user panels with role-based access control, and built the UI for key dashboard pages.",
+      "Improved stability and fixed image loading and performance issues on Medny AI, a doctor–patient appointment booking platform.",
+      "Implemented image and video compression with AWS MediaConvert, automated marketing emails through Zoho CRM, and added cross-login authentication to the doctor dashboard.",
       "Deployed the Money Mati project on AWS EC2, handling server setup and deployment workflows.",
     ],
   },
